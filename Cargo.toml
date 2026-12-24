@@ -1,0 +1,14 @@
+[package]
+name = "training-throttle"
+version = "0.1.0"
+edition = "2021"
+authors = ["SuperInstance"]
+description = "ML training backpressure controller — signal-weighted multi-signal throttling with EMA smoothing and rate limiting"
+license = "MIT"
+repository = "https://github.com/SuperInstance/training-throttle"
+documentation = "https://docs.rs/training-throttle"
+readme = "README.md"
+keywords = ["ml", "training", "backpressure", "throttle", "control"]
+categories = ["algorithms", "machine-learning"]
+
+[dependencies]
