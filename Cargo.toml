@@ -9,6 +9,6 @@ repository = "https://github.com/SuperInstance/training-throttle-rust"
 documentation = "https://docs.rs/training-throttle"
 readme = "README.md"
 keywords = ["ml", "training", "backpressure", "throttle", "control"]
-categories = ["algorithms", "machine-learning"]
+categories = ["algorithms", "science"]
 
 [dependencies]
