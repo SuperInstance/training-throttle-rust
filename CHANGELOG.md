@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-24
+
+### Added
+
+- Initial crates.io release.
+- Signal type: named metric with weight and EMA smoothing.
+- Throttle type: multi-signal composite scoring with configurable
+  threshold, min/max rate, and cooldown steps.
+- TokenBucket: standalone token-bucket rate limiter.
+- 12 unit tests + 1 doctest.
+
+[0.1.0]: https://github.com/SuperInstance/training-throttle-rust/releases/tag/v0.1.0
