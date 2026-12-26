@@ -1,7 +1,7 @@
 # training-throttle
 
 ML training backpressure controller — signal-weighted multi-signal
-throttling with EMA smoothing and token-bucket rate limiting.
+throttling with EMA smoothing, plus a token bucket counted in calls.
 
 ## Why multi-signal?
 
@@ -21,19 +21,23 @@ let config = ThrottleConfig {
     max_rate: 1.0,
     cooldown_steps: 5,
 };
-let mut throttle = Throttle::new(config);
-throttle.add_signal(Signal::new("loss", 1.5));
-throttle.add_signal(Signal::new("grad_norm", 2.0));
+let mut throttle = Throttle::new(config)?;
+throttle.add_signal(Signal::new("loss", 1.5))?;
+throttle.add_signal(Signal::new("grad_norm", 2.0))?;
 
-let rate = throttle.step(&[("loss", 0.5), ("grad_norm", 0.3)]);
+let rate = throttle.step(&[("loss", 0.5), ("grad_norm", 0.3)])?;
 assert!(rate > 0.0);
+# Ok::<(), training_throttle::ThrottleError>(())
 ```
 
 ## Components
 
 - **Signal**: Named metric with weight and EMA state
 - **Throttle**: Multi-signal composite scoring with cooldown
-- **TokenBucket**: Standalone token-bucket rate limiter
+- **TokenBucket**: Standalone token bucket. It refills per call, not per second.
+
+A NaN or infinite value, or an unknown signal name, is an error and drops the
+rate to `min_rate`.
 
 ## License
 

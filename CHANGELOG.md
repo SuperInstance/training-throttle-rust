@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+
+## 0.2.0
+
+- A NaN or infinite observation switched throttling off for good. It is now an
+  error and the rate drops to `min_rate`; so is an unknown signal name.
+- Bad configuration, weights and bucket arguments are errors (`min_rate` above
+  `max_rate` used to panic).
+- A new or reset throttle starts at `max_rate`, not 1.0.
+- Breaking: constructors, `add_signal` and `step` return `Result`.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added
