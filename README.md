@@ -49,3 +49,25 @@ Reproduce with `cargo run --release --example thor_proving_ground`.
 ## License
 
 MIT
+
+## Install
+
+```toml
+[dependencies]
+training-throttle = "0.2"
+```
+
+Smallest runnable use: `cargo run --example basic`.
+
+## Limitations
+
+The controller reacts to the signals you feed it; it does not read loss,
+gradients, or hardware state itself, and the token bucket refills per
+call, not per second — call cadence is part of the tuning. Bad input
+(NaN/infinite values, unknown signal names) is an error and drops the
+rate to `min_rate` rather than being smoothed over.
+
+## Related crates
+
+[qprobe](https://crates.io/crates/qprobe) ·
+[palaver-math](https://crates.io/crates/palaver-math).
