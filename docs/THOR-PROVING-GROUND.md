@@ -106,10 +106,12 @@ cargo run --release --example thor_proving_ground
 
 | metric | Thor (measured above) | ProArt (TODO) |
 |---|---|---|
-| step throughput, 4 signals | 7,696,627 steps/sec | |
-| invariant sweep | 11,083,717 steps/sec | |
-| TokenBucket | 280,943,559 calls/sec | |
-| checksums / invariants | as printed | must match exactly |
+| step throughput, 4 signals | 7,696,627 steps/sec | 11,673,848 steps/sec |
+| invariant sweep | 11,083,717 steps/sec | 10,504,944 steps/sec |
+| TokenBucket | 280,943,559 calls/sec | 457,457,358 calls/sec |
+| checksums / invariants | as printed | matched exactly |
 
 The deterministic checksums and invariant counts must match the Thor
 run bit-for-bit; only the rates should move.
+
+Measured 2026-12-26 on the ProArt (x86-64, RTX 4050 host, CPU side) under fleet load; deterministic counts/checksums matched the Thor run exactly, only rates moved.
