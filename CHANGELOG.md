@@ -15,6 +15,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A new or reset throttle starts at `max_rate`, not 1.0.
 - Breaking: constructors, `add_signal` and `step` return `Result`.
 
+## [0.1.1] - 2026-12-26
+
+### Added
+
+- Thor proving-ground experiment (`examples/thor_proving_ground.rs`)
+  and measured results in `docs/THOR-PROVING-GROUND.md`: step
+  throughput vs. signal count, a 1,000,000-step rate-bound invariant
+  sweep, a closed-loop throttled-vs-fixed-rate simulation, and
+  token-bucket accounting.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

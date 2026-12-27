@@ -39,6 +39,13 @@ assert!(rate > 0.0);
 A NaN or infinite value, or an unknown signal name, is an error and drops the
 rate to `min_rate`.
 
+## Proving ground
+
+Measured at scale on a Jetson AGX Thor (throughput, invariants,
+closed-loop simulation): see
+[`docs/THOR-PROVING-GROUND.md`](docs/THOR-PROVING-GROUND.md).
+Reproduce with `cargo run --release --example thor_proving_ground`.
+
 ## License
 
 MIT
