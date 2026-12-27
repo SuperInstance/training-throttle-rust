@@ -196,13 +196,9 @@ impl Throttle {
 
     /// Current EMA for a named signal (None if not registered or not yet observed).
     pub fn signal_ema(&self, name: &str) -> Option<f64> {
-        self.signals.get(name).and_then(|s| {
-            if s.initialized {
-                Some(s.ema)
-            } else {
-                None
-            }
-        })
+        self.signals
+            .get(name)
+            .and_then(|s| if s.initialized { Some(s.ema) } else { None })
     }
 
     /// Reset all signals and cooldown.

@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-26
+
+### Added
+
+- Thor proving-ground experiment (`examples/thor_proving_ground.rs`)
+  and measured results in `docs/THOR-PROVING-GROUND.md`: step
+  throughput vs. signal count, a 1,000,000-step rate-bound invariant
+  sweep, a closed-loop throttled-vs-fixed-rate simulation, and
+  token-bucket accounting.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

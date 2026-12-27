@@ -35,6 +35,13 @@ assert!(rate > 0.0);
 - **Throttle**: Multi-signal composite scoring with cooldown
 - **TokenBucket**: Standalone token-bucket rate limiter
 
+## Proving ground
+
+Measured at scale on a Jetson AGX Thor (throughput, invariants,
+closed-loop simulation): see
+[`docs/THOR-PROVING-GROUND.md`](docs/THOR-PROVING-GROUND.md).
+Reproduce with `cargo run --release --example thor_proving_ground`.
+
 ## License
 
 MIT

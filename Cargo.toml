@@ -1,6 +1,6 @@
 [package]
 name = "training-throttle"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 authors = ["SuperInstance"]
 description = "ML training backpressure controller — signal-weighted multi-signal throttling with EMA smoothing and rate limiting"
