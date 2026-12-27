@@ -1,14 +1,16 @@
 [package]
 name = "training-throttle"
-version = "0.1.1"
+version = "0.2.0"
 edition = "2021"
 authors = ["SuperInstance"]
-description = "ML training backpressure controller — signal-weighted multi-signal throttling with EMA smoothing and rate limiting"
+description = "ML training backpressure controller — signal-weighted multi-signal throttling with EMA smoothing and a call-counted token bucket"
 license = "MIT"
 repository = "https://github.com/SuperInstance/training-throttle-rust"
 documentation = "https://docs.rs/training-throttle"
 readme = "README.md"
 keywords = ["ml", "training", "backpressure", "throttle", "control"]
 categories = ["algorithms", "science"]
+
+exclude = [".github/", "target/"]
 
 [dependencies]

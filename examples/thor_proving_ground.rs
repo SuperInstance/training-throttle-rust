@@ -31,9 +31,9 @@ fn throughput() {
     println!("== step throughput vs signal count ==");
     for &n in &[1usize, 4, 16, 64, 256] {
         let names: Vec<String> = (0..n).map(|i| format!("sig{i}")).collect();
-        let mut t = Throttle::new(ThrottleConfig::default());
+        let mut t = Throttle::new(ThrottleConfig::default()).unwrap();
         for name in &names {
-            t.add_signal(Signal::new(name, 1.0));
+            t.add_signal(Signal::new(name, 1.0)).unwrap();
         }
         let steps = 200_000usize;
         let mut rng = Lcg(0x5eed);
@@ -41,7 +41,7 @@ fn throughput() {
         let mut acc = 0.0f64;
         for _ in 0..steps {
             let obs: Vec<(&str, f64)> = names.iter().map(|s| (s.as_str(), rng.unit())).collect();
-            acc += black_box(t.step(&obs));
+            acc += black_box(t.step(&obs).unwrap());
         }
         let secs = start.elapsed().as_secs_f64();
         println!(
@@ -61,14 +61,14 @@ fn invariant_sweep() {
         max_rate: 1.0,
         cooldown_steps: 5,
     };
-    let mut t = Throttle::new(cfg.clone());
+    let mut t = Throttle::new(cfg.clone()).unwrap();
     for (name, w) in [
         ("loss", 1.5),
         ("grad_norm", 2.0),
         ("temp", 0.5),
         ("vram", 1.0),
     ] {
-        t.add_signal(Signal::new(name, w));
+        t.add_signal(Signal::new(name, w)).unwrap();
     }
     let mut rng = Lcg(0xbad5eed);
     let (mut throttled, mut at_min, mut sum) = (0u64, 0u64, 0.0f64);
@@ -78,12 +78,14 @@ fn invariant_sweep() {
         // Mostly calm signals, periodic correlated spikes (the failure
         // mode the crate exists for: everything goes wrong at once).
         let spike = if i % 997 < 40 { 3.0 } else { 0.0 };
-        let rate = t.step(&[
-            ("loss", 0.4 + rng.unit() * 0.4 + spike),
-            ("grad_norm", 0.3 + rng.unit() * 0.5 + spike),
-            ("temp", 0.5 + rng.unit() * 0.2 + spike * 0.3),
-            ("vram", 0.6 + rng.unit() * 0.3),
-        ]);
+        let rate = t
+            .step(&[
+                ("loss", 0.4 + rng.unit() * 0.4 + spike),
+                ("grad_norm", 0.3 + rng.unit() * 0.5 + spike),
+                ("temp", 0.5 + rng.unit() * 0.2 + spike * 0.3),
+                ("vram", 0.6 + rng.unit() * 0.3),
+            ])
+            .unwrap();
         assert!(
             (cfg.min_rate..=cfg.max_rate).contains(&rate),
             "rate {rate} out of bounds at step {i}"
@@ -123,11 +125,12 @@ fn closed_loop() {
             min_rate: 0.1,
             max_rate: 1.0,
             cooldown_steps: 5,
-        });
-        t.add_signal(Signal::new("instability", 1.0));
+        })
+        .unwrap();
+        t.add_signal(Signal::new("instability", 1.0)).unwrap();
         for _ in 0..steps {
             let rate = if label == "throttled" {
-                t.step(&[("instability", x)])
+                t.step(&[("instability", x)]).unwrap()
             } else {
                 1.0
             };
@@ -147,7 +150,7 @@ fn closed_loop() {
 
 fn token_bucket() {
     println!("\n== TokenBucket ==");
-    let mut bucket = TokenBucket::new(100.0, 0.25);
+    let mut bucket = TokenBucket::new(100.0, 0.25).unwrap();
     let calls = 10_000_000u64;
     let start = Instant::now();
     let mut allowed = 0u64;
